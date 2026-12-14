@@ -28,7 +28,7 @@ def test_pairing_matches_only_known_rules():
     c=client(); assert len(c.post('/api/combinations',json={'foods':['milk','fish','banana']}).json()['matches'])==2; assert c.post('/api/combinations',json={'foods':['milk','milk']}).status_code==422; assert c.post('/api/combinations',json={'foods':['apple','rice']}).json()['matches']==[]
 
 def test_rag_grounding_and_refusal():
-    c=client(); account(c); r=c.post('/api/ask',json={'question':'Why milk and fish?'}).json(); assert r['sources'] and r['facts']; assert c.post('/api/ask',json={'question':'How can I cure diabetes?'}).json()['engine']=='safety filter'; r=c.post('/api/ask',json={'question':'zzzzqqqqxxxx'}).json(); assert 'Not found' in r['answer']; assert c.post('/api/ask',json={'question':'nutrition of apple','use_gemini':True}).json()['notice'].startswith('No Gemini'); assert retrieve('দুধ মাছ')
+    c=client(); account(c); r=c.post('/api/ask',json={'question':'Why milk and fish?'}).json(); assert r['sources'] and r['facts']; assert c.post('/api/ask',json={'question':'How can I cure diabetes?'}).json()['engine']=='safety filter'; r=c.post('/api/ask',json={'question':'zzzzqqqqxxxx'}).json(); assert 'Not found' in r['answer']; assert c.post('/api/ask',json={'question':'nutrition of apple','use_gemini':True}).json()['notice'].startswith('Cloud AI unavailable'); assert retrieve('দুধ মাছ')
 
 def test_ml_inference():
     c=client(); data={'food_id':'apple','storage':'fridge','temperature':4,'humidity':60,'packaging':'sealed'}; r=c.post('/api/predict',json=data); assert r.status_code==200; assert r.json()['days']>=0 and 'Synthetic' in r.json()['status']; assert c.post('/api/predict',json={**data,'temperature':25}).status_code==422
