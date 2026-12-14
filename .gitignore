@@ -1,0 +1,71 @@
+
+# API keys and environment configuration
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.key
+*.pem
+secrets/
+credentials.json
+
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Runtime and local databases
+runtime/
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Frontend dependencies
+node_modules/
+dist/
+build/
+
+# Machine learning artifacts
+*.joblib
+*.pkl
+*.h5
+*.pt
+*.pth
+
+# Downloaded datasets
+data/raw/
+data/downloads/
+datasets/
+*.parquet
+
+# Vector databases
+chroma_db/
+vector_store/
+*.faiss
+
+# User uploads
+uploads/
+
+# Backups and temporary files
+*.bak
+*.backup
+*.tmp
+*.log
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+.ipynb_checkpoints/

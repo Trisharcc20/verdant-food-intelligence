@@ -1,0 +1,7 @@
+-r requirements.txt
+pymongo>=4.10,<5
+langchain-core>=1,<2
+langchain-huggingface>=1,<2
+sentence-transformers>=3,<6
+xgboost>=2,<4
+pytest>=8,<10

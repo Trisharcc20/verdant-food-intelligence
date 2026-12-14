@@ -1,0 +1,37 @@
+{
+  "records": 24,
+  "test_records": 8,
+  "labels": [
+    "rasa:astringent",
+    "rasa:bitter",
+    "rasa:pungent",
+    "rasa:sour",
+    "rasa:sweet",
+    "vipaka:pungent",
+    "vipaka:sour",
+    "vipaka:sweet",
+    "virya:cooling",
+    "virya:warming"
+  ],
+  "status": "Illustrative labels only; too small and unvalidated for deployment.",
+  "scores": [
+    {
+      "model": "Most frequent",
+      "macro_f1": 0.248,
+      "micro_f1": 0.72,
+      "exact_match": 0.25
+    },
+    {
+      "model": "Random Forest",
+      "macro_f1": 0.219,
+      "micro_f1": 0.6,
+      "exact_match": 0.125
+    },
+    {
+      "model": "Extra Trees",
+      "macro_f1": 0.225,
+      "micro_f1": 0.556,
+      "exact_match": 0.25
+    }
+  ]
+}

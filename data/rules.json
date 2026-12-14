@@ -1,0 +1,4 @@
+[
+ {"id":"VA01","foods":["fish","milk"],"type":"Traditional potency incompatibility","reason":"An Ayurvedic review lists fish with milk as a traditional incompatibility of potency. This is not proof of a health hazard in healthy people.","source":"https://pmc.ncbi.nlm.nih.gov/articles/PMC3665091/","status":"literature_example_not_clinically_validated"},
+ {"id":"VA02","foods":["banana","milk"],"type":"Traditional combination incompatibility","reason":"An Ayurvedic review identifies milk with banana as an example of a traditionally discouraged pairing. Clinical harm is not established by this rule.","source":"https://pmc.ncbi.nlm.nih.gov/articles/PMC3665091/","status":"literature_example_not_clinically_validated"}
+]

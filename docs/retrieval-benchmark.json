@@ -1,0 +1,386 @@
+{
+  "n": 50,
+  "hit_at_3": 0.98,
+  "top_1": 0.98,
+  "status": "Developer-authored retrieval cases; no independent expert grading or Gemini answer evaluation.",
+  "cases": [
+    {
+      "question": "What is Viruddha Ahara?",
+      "expected": "K01",
+      "retrieved": [
+        "K01"
+      ]
+    },
+    {
+      "question": "Traditional food compatibility",
+      "expected": "K01",
+      "retrieved": [
+        "K01",
+        "K02",
+        "K05"
+      ]
+    },
+    {
+      "question": "Incompatible food pairings",
+      "expected": "K01",
+      "retrieved": [
+        "K01",
+        "K02",
+        "K04"
+      ]
+    },
+    {
+      "question": "বিরুদ্ধ আহার",
+      "expected": "K01",
+      "retrieved": [
+        "K01"
+      ]
+    },
+    {
+      "question": "food combination",
+      "expected": "K01",
+      "retrieved": [
+        "K01",
+        "K02",
+        "K06"
+      ]
+    },
+    {
+      "question": "traditional meal pairing",
+      "expected": "K01",
+      "retrieved": [
+        "K01",
+        "K02",
+        "K05"
+      ]
+    },
+    {
+      "question": "what is incompatible diet",
+      "expected": "K01",
+      "retrieved": [
+        "K01",
+        "K02",
+        "K04"
+      ]
+    },
+    {
+      "question": "food pairing rules",
+      "expected": "K01",
+      "retrieved": [
+        "K01",
+        "K02"
+      ]
+    },
+    {
+      "question": "milk and fish",
+      "expected": "K02",
+      "retrieved": [
+        "K02"
+      ]
+    },
+    {
+      "question": "milk banana pairing",
+      "expected": "K02",
+      "retrieved": [
+        "K02",
+        "K01"
+      ]
+    },
+    {
+      "question": "Why combine banana with milk?",
+      "expected": "K02",
+      "retrieved": [
+        "K02"
+      ]
+    },
+    {
+      "question": "দুধ মাছ",
+      "expected": "K02",
+      "retrieved": [
+        "K02"
+      ]
+    },
+    {
+      "question": "दूध मछली",
+      "expected": "K02",
+      "retrieved": [
+        "K02"
+      ]
+    },
+    {
+      "question": "traditional fish milk warning",
+      "expected": "K02",
+      "retrieved": [
+        "K02",
+        "K01",
+        "K05"
+      ]
+    },
+    {
+      "question": "banana with milk",
+      "expected": "K02",
+      "retrieved": [
+        "K02"
+      ]
+    },
+    {
+      "question": "milk fish incompatibility",
+      "expected": "K02",
+      "retrieved": [
+        "K02",
+        "K01"
+      ]
+    },
+    {
+      "question": "how long storage shelf life",
+      "expected": "K03",
+      "retrieved": [
+        "K03",
+        "K06"
+      ]
+    },
+    {
+      "question": "fridge temperature humidity",
+      "expected": "K03",
+      "retrieved": [
+        "K03"
+      ]
+    },
+    {
+      "question": "FoodKeeper expiry",
+      "expected": "K03",
+      "retrieved": [
+        "K03"
+      ]
+    },
+    {
+      "question": "ফ্রিজ সংরক্ষণ",
+      "expected": "K03",
+      "retrieved": [
+        "K03"
+      ]
+    },
+    {
+      "question": "भंडारण",
+      "expected": "K03",
+      "retrieved": [
+        "K03"
+      ]
+    },
+    {
+      "question": "shelf life simulation",
+      "expected": "K03",
+      "retrieved": [
+        "K03",
+        "K06"
+      ]
+    },
+    {
+      "question": "storage duration",
+      "expected": "K03",
+      "retrieved": [
+        "K03",
+        "K06"
+      ]
+    },
+    {
+      "question": "refrigerator freshness",
+      "expected": "K03",
+      "retrieved": [
+        "K03"
+      ]
+    },
+    {
+      "question": "USDA nutrition data",
+      "expected": "K04",
+      "retrieved": [
+        "K04"
+      ]
+    },
+    {
+      "question": "calories in food",
+      "expected": "K04",
+      "retrieved": [
+        "K04",
+        "K05"
+      ]
+    },
+    {
+      "question": "protein and fiber",
+      "expected": "K04",
+      "retrieved": [
+        "K04"
+      ]
+    },
+    {
+      "question": "পুষ্টি ক্যালরি",
+      "expected": "K04",
+      "retrieved": [
+        "K04"
+      ]
+    },
+    {
+      "question": "पोषण",
+      "expected": "K04",
+      "retrieved": []
+    },
+    {
+      "question": "carbohydrate and fat",
+      "expected": "K04",
+      "retrieved": [
+        "K04"
+      ]
+    },
+    {
+      "question": "nutrient composition",
+      "expected": "K04",
+      "retrieved": [
+        "K04"
+      ]
+    },
+    {
+      "question": "fooddata central",
+      "expected": "K04",
+      "retrieved": [
+        "K04"
+      ]
+    },
+    {
+      "question": "nutrition units",
+      "expected": "K04",
+      "retrieved": [
+        "K04"
+      ]
+    },
+    {
+      "question": "rasa guna virya vipaka",
+      "expected": "K05",
+      "retrieved": [
+        "K05"
+      ]
+    },
+    {
+      "question": "what is prakriti",
+      "expected": "K05",
+      "retrieved": [
+        "K05",
+        "K04"
+      ]
+    },
+    {
+      "question": "vata pitta kapha",
+      "expected": "K05",
+      "retrieved": [
+        "K05"
+      ]
+    },
+    {
+      "question": "বাত পিত্ত কফ",
+      "expected": "K05",
+      "retrieved": [
+        "K05"
+      ]
+    },
+    {
+      "question": "प्रकृति दोष",
+      "expected": "K05",
+      "retrieved": [
+        "K05"
+      ]
+    },
+    {
+      "question": "Ayurvedic food score",
+      "expected": "K05",
+      "retrieved": [
+        "K05",
+        "K01",
+        "K02"
+      ]
+    },
+    {
+      "question": "traditional dosha profile",
+      "expected": "K05",
+      "retrieved": [
+        "K05",
+        "K01",
+        "K02"
+      ]
+    },
+    {
+      "question": "body type questionnaire",
+      "expected": "K05",
+      "retrieved": [
+        "K05"
+      ]
+    },
+    {
+      "question": "what is virya",
+      "expected": "K05",
+      "retrieved": [
+        "K05",
+        "K01"
+      ]
+    },
+    {
+      "question": "detect pesticides",
+      "expected": "K06",
+      "retrieved": [
+        "K06"
+      ]
+    },
+    {
+      "question": "chemical sensor safety",
+      "expected": "K06",
+      "retrieved": [
+        "K06",
+        "K03"
+      ]
+    },
+    {
+      "question": "microbial contamination",
+      "expected": "K06",
+      "retrieved": [
+        "K06",
+        "K01"
+      ]
+    },
+    {
+      "question": "food image toxins",
+      "expected": "K06",
+      "retrieved": [
+        "K06",
+        "K03"
+      ]
+    },
+    {
+      "question": "রাসায়নিক নিরাপত্তা",
+      "expected": "K06",
+      "retrieved": [
+        "K06"
+      ]
+    },
+    {
+      "question": "food safety certificate",
+      "expected": "K06",
+      "retrieved": [
+        "K06",
+        "K03",
+        "K01"
+      ]
+    },
+    {
+      "question": "pathogen detection",
+      "expected": "K06",
+      "retrieved": [
+        "K06"
+      ]
+    },
+    {
+      "question": "chemical adulteration",
+      "expected": "K06",
+      "retrieved": [
+        "K06"
+      ]
+    }
+  ]
+}

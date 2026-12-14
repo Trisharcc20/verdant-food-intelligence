@@ -1,0 +1,60 @@
+{
+  "provenance": "synthetic demonstration only",
+  "rows": 1680,
+  "train_foods": 18,
+  "test_foods": 6,
+  "test_food_ids": [
+    "apple",
+    "ghee",
+    "ginger",
+    "honey",
+    "oats",
+    "papaya"
+  ],
+  "selected": "XGBoost",
+  "scores": [
+    {
+      "model": "Median baseline",
+      "validation_mae": 35.669,
+      "mae": 57.902,
+      "rmse": 84.216,
+      "r2": -0.867
+    },
+    {
+      "model": "Ridge",
+      "validation_mae": 9.218,
+      "mae": 45.998,
+      "rmse": 61.296,
+      "r2": 0.011
+    },
+    {
+      "model": "Random Forest",
+      "validation_mae": 7.716,
+      "mae": 58.283,
+      "rmse": 84.608,
+      "r2": -0.885
+    },
+    {
+      "model": "Extra Trees",
+      "validation_mae": 7.685,
+      "mae": 57.855,
+      "rmse": 84.107,
+      "r2": -0.863
+    },
+    {
+      "model": "Histogram Gradient Boosting",
+      "validation_mae": 7.723,
+      "mae": 58.422,
+      "rmse": 84.514,
+      "r2": -0.881
+    },
+    {
+      "model": "XGBoost",
+      "validation_mae": 7.508,
+      "mae": 58.397,
+      "rmse": 84.738,
+      "r2": -0.891
+    }
+  ],
+  "warning": "Synthetic benchmark does not demonstrate real-world freshness or safety."
+}
