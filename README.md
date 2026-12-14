@@ -1,899 +1,805 @@
 
-
 <div align="center">
 
+# V E R D A N T
 
+### Food Intelligence & Personalized Dietary Analysis
 
-\# VERDANT
+`Applied AI` · `Machine Learning` · `Knowledge Engineering`
 
+*Know what you eat. Understand how you store it.*
 
+---
 
-\### Intelligent Food Analysis \& Personalized Dietary Guidance
+**Python / FastAPI / React / Groq / Gemini / RAG / SQLite**
 
-
-
-\*Know what you eat. Understand how you store it.\*
-
-
-
-!\[Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge\&logo=python\&logoColor=white)
-
-!\[FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge\&logo=fastapi\&logoColor=white)
-
-!\[React](https://img.shields.io/badge/React-20232A?style=for-the-badge\&logo=react\&logoColor=61DAFB)
-
-!\[Groq](https://img.shields.io/badge/Groq-F55036?style=for-the-badge)
-
-!\[Gemini](https://img.shields.io/badge/Gemini-4285F4?style=for-the-badge\&logo=google\&logoColor=white)
-
-!\[Scikit Learn](https://img.shields.io/badge/Scikit\_Learn-F7931E?style=for-the-badge\&logo=scikitlearn\&logoColor=white)
-
-!\[SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge\&logo=sqlite\&logoColor=white)
-
-
-
-!\[Status](https://img.shields.io/badge/Status-Active\_Development-245846)
-
-!\[Research](https://img.shields.io/badge/Project-Academic\_Research-C9A96B)
-
-!\[Languages](https://img.shields.io/badge/Languages-English\_%26\_Bengali-blue)
-
-
-
-\*\*A hybrid AI-powered food intelligence platform\*\*
-
-
-
-Final Year Project | Group 26  
+**Final Year Research Project · Group 26**
 
 Department of Information Technology  
-
 RCC Institute of Information Technology
-
-
 
 </div>
 
+---
 
+## 01 — Project Overview
 
-\---
+Verdant is a modular food intelligence platform
+that combines structured nutritional data,
+traditional Ayurvedic knowledge, experimental
+machine learning and retrieval-augmented
+generative AI within a unified application.
 
+The system is designed around a hybrid intelligence
+architecture where deterministic algorithms handle
+structured decisions and cloud-based language models
+provide contextual explanations.
 
+Rather than requiring large-scale local AI training,
+Verdant utilizes Groq and Google Gemini for
+real-time cloud inference.
 
-\## Overview
+### Engineering Objectives
 
+- Reduce local computational requirements.
+- Integrate traditional knowledge into food decisions.
+- Provide transparent, source-linked explanations.
+- Explore personalized dietary recommendations.
+- Evaluate lightweight machine learning algorithms.
+- Support English and Bengali interactions.
+- Maintain a modular and extensible architecture.
 
+---
 
-Verdant is a modular food intelligence platform designed
-
-to integrate nutritional analysis, traditional Ayurvedic
-
-knowledge, personalized food guidance, experimental
-
-machine learning and retrieval-augmented generation
-
-within a unified web application.
-
-
-
-The system combines structured food records,
-
-deterministic decision rules, lightweight predictive
-
-models and cloud-based generative AI.
-
-
-
-Verdant uses Groq and Google Gemini for cloud inference,
-
-reducing the requirement for computationally expensive
-
-local language model training.
-
-
-
-\## Research Motivation
-
-
-
-Conventional food applications primarily focus on
-
-individual problems such as calorie tracking,
-
-nutrition information or food storage.
-
-
-
-Verdant investigates an integrated approach that connects
-
-these capabilities with traditional food compatibility,
-
-personalized dietary guidance and source-linked
-
-AI explanations.
-
-
-
-\## Key Features
-
-
-
-| Module | Capability |
-
-|---|---|
-
-| Food Intelligence | Search and explore food composition |
-
-| Nutrition Analysis | Structured nutritional information |
-
-| Ayurveda Engine | Rasa, Guna, Virya and Vipaka |
-
-| Prakriti Assessment | Questionnaire-based Dosha profiling |
-
-| Food Compatibility | Traditional Viruddha Ahara checking |
-
-| Smart Inventory | Food storage and expiry management |
-
-| Freshness Laboratory | Experimental shelf-life estimation |
-
-| Ask Verdant | Retrieval-augmented AI explanations |
-
-| Hybrid AI Router | Groq generation and Gemini fallback |
-
-| Research Dashboard | Model comparison and evaluation |
-
-| Authentication | Individual user accounts |
-
-
-
-\## System Architecture
-
-
+## 02 — System Architecture
 
 ```mermaid
-
 flowchart TD
+    U["USER"]
+    UI["React Presentation Layer"]
+    API["FastAPI Application Gateway"]
 
-&#x20;   U\["User"]
+    U --> UI
+    UI <--> API
 
-&#x20;   UI\["React Application"]
+    subgraph CORE["CORE APPLICATION SERVICES"]
+        AUTH["Authentication"]
+        FOOD["Food Intelligence"]
+        DOSHA["Prakriti and Dosha"]
+        PAIR["Viruddha Ahara"]
+        INV["Inventory Management"]
+    end
 
-&#x20;   API\["FastAPI Backend"]
+    API --> AUTH
+    API --> FOOD
+    API --> DOSHA
+    API --> PAIR
+    API --> INV
 
+    subgraph DATA["DATA AND KNOWLEDGE LAYER"]
+        DB[("SQLite / MongoDB Adapter")]
+        KB[("Curated Knowledge Base")]
+        RULE["Traditional Food Rules"]
+    end
 
+    AUTH --> DB
+    FOOD --> DB
+    INV --> DB
+    DOSHA --> RULE
+    PAIR --> RULE
 
-&#x20;   U --> UI
+    subgraph INTELLIGENCE["INTELLIGENCE LAYER"]
+        ML["Experimental ML Engine"]
+        RAG["Retrieval-Augmented Generation"]
+        ROUTER["Hybrid AI Router"]
+    end
 
-&#x20;   UI <--> API
+    API --> ML
+    API --> RAG
 
+    RAG --> KB
+    RAG --> ROUTER
 
+    subgraph CLOUD["CLOUD INFERENCE"]
+        GROQ["Groq API"]
+        GEMINI["Google Gemini API"]
+    end
 
-&#x20;   API --> AUTH\["Authentication"]
+    ROUTER --> GROQ
+    ROUTER -. Fallback .-> GEMINI
 
-&#x20;   API --> FOOD\["Food Intelligence"]
+    GROQ --> RESULT["Evidence-Linked Response"]
+    GEMINI --> RESULT
+    RAG --> RESULT
 
-&#x20;   API --> ML\["Machine Learning"]
+    RESULT --> API
 
-&#x20;   API --> RULE\["Ayurvedic Rule Engine"]
+    classDef primary fill:#173E35,color:#ffffff,stroke:#173E35,stroke-width:2px
+    classDef service fill:#DFE9D8,color:#173E35,stroke:#789D87
+    classDef database fill:#F6EBD2,color:#594722,stroke:#C9A96B
+    classDef cloud fill:#E0EAF8,color:#17365D,stroke:#6488BC
+    classDef output fill:#245846,color:#ffffff,stroke:#173E35
 
-&#x20;   API --> INV\["Smart Inventory"]
-
-&#x20;   API --> RAG\["Knowledge Retrieval"]
-
-
-
-&#x20;   AUTH <--> DB\[("Application Database")]
-
-&#x20;   FOOD <--> DB
-
-&#x20;   INV <--> DB
-
-
-
-&#x20;   ML --> MODEL\["Experimental Models"]
-
-&#x20;   RULE --> KNOWLEDGE\["Traditional Food Rules"]
-
-
-
-&#x20;   RAG --> KB\[("Knowledge Base")]
-
-&#x20;   RAG --> ROUTER\["Hybrid AI Router"]
-
-
-
-&#x20;   ROUTER --> GROQ\["Groq API"]
-
-&#x20;   ROUTER -. Fallback .-> GEMINI\["Gemini API"]
-
-&#x20;   ROUTER --> LOCAL\["Local Evidence"]
-
-
-
-&#x20;   GROQ --> RESULT\["Source-Linked Response"]
-
-&#x20;   GEMINI --> RESULT
-
-&#x20;   LOCAL --> RESULT
-
-
-
-&#x20;   RESULT --> API
-
-
-
-&#x20;   classDef primary fill:#173E35,color:#fff,stroke:#173E35
-
-&#x20;   classDef service fill:#DFE9D8,color:#173E35,stroke:#789D87
-
-&#x20;   classDef storage fill:#F6EBD2,color:#594722,stroke:#C9A96B
-
-
-
-&#x20;   class U,UI,API,RESULT primary
-
-&#x20;   class AUTH,FOOD,ML,RULE,INV,RAG,ROUTER,GROQ,GEMINI,LOCAL service
-
-&#x20;   class DB,MODEL,KNOWLEDGE,KB storage
-
+    class U,UI,API primary
+    class AUTH,FOOD,DOSHA,PAIR,INV,ML,RAG,ROUTER service
+    class DB,KB,RULE database
+    class GROQ,GEMINI cloud
+    class RESULT output
 ```
 
+---
 
+## 03 — Hybrid AI Intelligence Engine
 
-\## Hybrid AI Workflow
+Verdant uses a provider-independent inference layer.
 
+Groq serves as the primary text-generation provider,
+while Gemini is implemented as a secondary fallback.
 
+When cloud generation is unavailable or a response
+fails preliminary citation checks, the application
+returns available local evidence.
+
+### Animated Intelligence Pipeline
 
 ```mermaid
-
 flowchart TD
+    A["User Food Query"]
+    B["Food Identification"]
+    C["Structured Records"]
+    D["Knowledge Retrieval"]
+    E["Context and Prompt Construction"]
+    F{"Cloud AI Enabled?"}
+    G["Groq Inference"]
+    H{"Generation Successful?"}
+    I["Gemini Fallback"]
+    J{"Generation Successful?"}
+    K["Citation and Safety Checks"]
+    L["Local Evidence Response"]
+    M["Final Response"]
 
-&#x20;   A\["User Question"]
+    A e1@--> B
+    B e2@--> C
+    C e3@--> D
+    D e4@--> E
+    E e5@--> F
 
-&#x20;   B\["Food Identification"]
+    F -- Yes --> G
+    F -- No --> L
 
-&#x20;   C\["Structured Data Retrieval"]
+    G --> H
+    H -- Yes --> K
+    H -- No --> I
 
-&#x20;   D\["Knowledge Base Retrieval"]
+    I --> J
+    J -- Yes --> K
+    J -- No --> L
 
-&#x20;   E\["Context-Aware Prompt"]
+    K -- Accepted --> M
+    K -- Rejected --> L
 
-&#x20;   F{"Cloud AI Enabled?"}
+    L e6@--> M
 
-&#x20;   G\["Groq Inference"]
+    classDef motion stroke:#52A675,stroke-width:3px,stroke-dasharray:8\,5,animation:dash 20s linear infinite
+    class e1,e2,e3,e4,e5,e6 motion
 
-&#x20;   H{"Generation Successful?"}
+    classDef primary fill:#173E35,color:#fff,stroke:#173E35
+    classDef process fill:#DFE9D8,color:#173E35,stroke:#789D87
+    classDef decision fill:#F6EBD2,color:#594722,stroke:#C9A96B
+    classDef provider fill:#E0EAF8,color:#17365D,stroke:#6488BC
 
-&#x20;   I\["Gemini Fallback"]
-
-&#x20;   J{"Generation Successful?"}
-
-&#x20;   K\["Citation and Safety Checks"]
-
-&#x20;   L\["Local Evidence Response"]
-
-&#x20;   M\["Final Response"]
-
-
-
-&#x20;   A --> B --> C --> D --> E --> F
-
-&#x20;   F -- Yes --> G --> H
-
-&#x20;   F -- No --> L
-
-&#x20;   H -- Yes --> K
-
-&#x20;   H -- No --> I --> J
-
-&#x20;   J -- Yes --> K
-
-&#x20;   J -- No --> L
-
-&#x20;   K -- Accepted --> M
-
-&#x20;   K -- Rejected --> L
-
-&#x20;   L --> M
-
-
-
-&#x20;   classDef green fill:#173E35,color:#fff
-
-&#x20;   classDef sage fill:#DFE9D8,color:#173E35
-
-&#x20;   class A,M green
-
-&#x20;   class B,C,D,E,G,I,K,L sage
-
+    class A,M primary
+    class B,C,D,E,K,L process
+    class F,H,J decision
+    class G,I provider
 ```
 
-
-
-\### AI Engineering Approach
-
-
-
-\- Cloud-based generative AI inference
-
-\- English and Bengali prompt engineering
-
-\- Automatic catalog food identification
-
-\- Evidence-grounded response generation
-
-\- Dual-provider fallback architecture
-
-\- Local retrieval when cloud services fail
-
-\- Structured nutrition data integration
-
-\- Citation checks and uncertainty disclosure
-
-\- API credentials managed through environment variables
-
-
-
-Groq generation has been tested independently.
-
-End-to-end hybrid RAG and Gemini fallback validation
-
-remain ongoing.
-
-
-
-\## Technology Stack
-
-
-
-| Layer | Technologies |
-
-|---|---|
-
-| Frontend | React, JavaScript, CSS |
-
-| Backend | Python, FastAPI |
-
-| Database | SQLite |
-
-| Database Extension | MongoDB adapter |
-
-| Machine Learning | Scikit-learn, XGBoost |
-
-| Generative AI | Groq, Google Gemini |
-
-| Retrieval | Local RAG pipeline |
-
-| API Communication | REST, HTTPX |
-
-| Model Serialization | Joblib |
-
-| Testing | Pytest |
-
-| Deployment Configuration | Docker |
-
-| Version Control | Git, GitHub |
-
-
-
-\## Repository Structure
-
-
-
-```text
-
-verdant-food-intelligence/
-
-|
-
-|-- backend/
-
-|   |-- main.py
-
-|   |-- config.py
-
-|   |-- store.py
-
-|   |-- ai\_service.py
-
-|   |-- .env.example
-
-|
-
-|-- frontend/
-
-|   |-- index.html
-
-|   |-- app.js
-
-|   |-- styles.css
-
-|   |-- mark.svg
-
-|   |-- vendor/
-
-|
-
-|-- data/
-
-|   |-- foods.json
-
-|   |-- rules.json
-
-|   |-- SOURCES.md
-
-|
-
-|-- ml/
-
-|   |-- train.py
-
-|   |-- property\_experiment.py
-
-|
-
-|-- rag/
-
-|   |-- service.py
-
-|   |-- knowledge.json
-
-|   |-- eval.py
-
-|
-
-|-- notebooks/
-
-|-- tests/
-
-|-- docs/
-
-|-- .github/
-
-|
-
-|-- requirements.txt
-
-|-- requirements-research.txt
-
-|-- Dockerfile
-
-|-- compose.yaml
-
-|-- setup-windows.bat
-
-|-- start-windows.bat
-
-|-- .gitignore
-
-|-- README.md
-
+### Provider Responsibilities
+
+| Component | Responsibility |
+|:---|:---|
+| Groq | Primary real-time text generation |
+| Gemini | Secondary generation fallback |
+| Local RAG | Knowledge retrieval and evidence context |
+| Prompt Engine | Language, grounding and response instructions |
+| Citation Validator | Preliminary source identifier checks |
+| Rule Engine | Repeatable traditional food decisions |
+| Database | Structured food and application information |
+
+Groq generation has been independently tested.
+End-to-end hybrid AI verification and live Gemini
+fallback validation remain ongoing.
+
+---
+
+## 04 — Request Lifecycle
+
+```mermaid
+sequenceDiagram
+    autonumber
+
+    actor User
+    participant UI as React Frontend
+    participant API as FastAPI
+    participant DB as Food Records
+    participant RAG as Retrieval Engine
+    participant AI as AI Router
+    participant Groq
+    participant Gemini
+
+    User->>UI: Enter food-related question
+    UI->>API: Submit question
+    API->>DB: Identify matching food
+    DB-->>API: Available structured records
+    API->>RAG: Retrieve relevant evidence
+    RAG-->>API: Context and source identifiers
+
+    alt Cloud AI enabled and evidence available
+        API->>AI: Question and context
+        AI->>Groq: Generate grounded response
+
+        alt Groq succeeds
+            Groq-->>AI: Generated explanation
+        else Groq unavailable
+            AI->>Gemini: Fallback request
+            Gemini-->>AI: Response or error
+        end
+
+        AI-->>API: Generation result
+        API->>API: Preliminary citation checks
+    else Local retrieval mode
+        API->>API: Prepare local evidence response
+    end
+
+    API-->>UI: Answer and sources
+    UI-->>User: Display structured result
 ```
 
+---
 
+## 05 — Application Modules
 
-\## Machine Learning Research
+| Module | Function | Status |
+|:---|:---|:---:|
+| Authentication | Registration and user sessions | Implemented |
+| Food Catalog | Structured food information | Implemented |
+| Nutrition Engine | Nutrient composition lookup | Implemented |
+| Ayurveda Engine | Traditional food properties | Prototype |
+| Prakriti Assessment | Dosha questionnaire | Prototype |
+| Compatibility Engine | Viruddha Ahara rules | Prototype |
+| Smart Inventory | Food and expiry tracking | Implemented |
+| Freshness Laboratory | Experimental shelf-life estimates | Prototype |
+| Ask Verdant | Knowledge-grounded assistant | Implemented |
+| Groq Integration | Cloud text generation | Tested |
+| Gemini Integration | Secondary provider | Pending validation |
+| Semantic RAG | Multilingual vector retrieval | Planned |
+| Visual Recognition | API-powered food identification | Planned |
+| Conversation Memory | Persistent chat history | Planned |
 
+---
 
+## 06 — Ayurvedic Decision Engine
 
-The experimental shelf-life prediction pipeline
+Traditional food properties are represented as
+structured attributes rather than unstructured
+AI-generated recommendations.
 
-compares multiple regression algorithms.
+```mermaid
+flowchart TD
+    A["Food Selection"]
+    B["Food Properties"]
+    C["User Prakriti Profile"]
 
+    B --> RASA["Rasa"]
+    B --> GUNA["Guna"]
+    B --> VIRYA["Virya"]
+    B --> VIPAKA["Vipaka"]
 
+    C --> VATA["Vata"]
+    C --> PITTA["Pitta"]
+    C --> KAPHA["Kapha"]
 
-| Model | Research Purpose |
+    A --> B
 
-|---|---|
+    RASA --> D["Deterministic Rule Engine"]
+    GUNA --> D
+    VIRYA --> D
+    VIPAKA --> D
 
-| Median Baseline | Reference performance |
+    VATA --> D
+    PITTA --> D
+    KAPHA --> D
 
-| Ridge Regression | Regularized linear regression |
+    D --> E["Experimental Food Alignment Score"]
 
-| Random Forest | Ensemble-based prediction |
+    E --> F["Suitable"]
+    E --> G["In Moderation"]
+    E --> H["Better to Limit"]
 
-| Extra Trees | Randomized ensemble prediction |
+    classDef primary fill:#173E35,color:#fff
+    classDef neutral fill:#DFE9D8,color:#173E35
+    classDef positive fill:#D1EBD6,color:#245846
+    classDef caution fill:#FFF0C2,color:#725500
+    classDef limit fill:#F5DADA,color:#8A3030
 
-| Gradient Boosting | Sequential ensemble learning |
+    class A,D,E primary
+    class B,C,RASA,GUNA,VIRYA,VIPAKA,VATA,PITTA,KAPHA neutral
+    class F positive
+    class G caution
+    class H limit
+```
 
+These classifications represent experimental
+traditional-knowledge alignment, not clinical
+dietary prescriptions.
+
+Independent Ayurvedic expert validation is pending.
+
+---
+
+## 07 — Machine Learning Research
+
+The experimental research layer investigates
+lightweight machine learning approaches for
+food storage and shelf-life estimation.
+
+### Model Development Pipeline
+
+```mermaid
+flowchart LR
+    A["Dataset"]
+    B["Data Cleaning"]
+    C["Feature Engineering"]
+    D["Food-Level Split"]
+    E["Baseline"]
+    F["Model Training"]
+    G["Evaluation"]
+    H["Model Selection"]
+    I["FastAPI Inference"]
+
+    A --> B --> C --> D
+    D --> E
+    D --> F
+    E --> G
+    F --> G
+    G --> H --> I
+
+    classDef primary fill:#173E35,color:#fff
+    classDef process fill:#DFE9D8,color:#173E35
+    classDef evaluation fill:#F6EBD2,color:#594722
+
+    class A,I primary
+    class B,C,D,E,F process
+    class G,H evaluation
+```
+
+### Comparative Models
+
+| Algorithm | Category |
+|:---|:---|
+| Median Baseline | Reference estimator |
+| Ridge Regression | Regularized regression |
+| Random Forest | Bagging ensemble |
+| Extra Trees | Randomized ensemble |
+| Gradient Boosting | Sequential boosting |
 | XGBoost | Optimized gradient boosting |
 
+<details>
+<summary><b>Evaluation metrics and mathematical formulation</b></summary>
 
+### Mean Absolute Error
 
-\### Evaluation Metrics
+$$
+MAE = \frac{1}{n}\sum_{i=1}^{n}|y_i-\hat{y}_i|
+$$
 
+### Root Mean Squared Error
 
+$$
+RMSE = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2}
+$$
 
-\- Mean Absolute Error (MAE)
+### Coefficient of Determination
 
-\- Root Mean Squared Error (RMSE)
+$$
+R^2 = 1-\frac{\sum_{i=1}^{n}(y_i-\hat{y}_i)^2}{\sum_{i=1}^{n}(y_i-\bar{y})^2}
+$$
 
-\- Coefficient of Determination (R-squared)
+Classification experiments additionally use:
 
-\- Macro-F1
+- Macro-F1
+- Micro-F1
 
-\- Micro-F1
+Food-level splitting is used to investigate
+generalization to previously unseen foods.
 
-
-
-\### Experimental Pipeline
-
-
-
-```mermaid
-
-flowchart LR
-
-&#x20;   A\["Data Collection"]
-
-&#x20;   B\["Preprocessing"]
-
-&#x20;   C\["Food-Level Split"]
-
-&#x20;   D\["Baseline"]
-
-&#x20;   E\["ML Models"]
-
-&#x20;   F\["Evaluation"]
-
-&#x20;   G\["Model Selection"]
-
-&#x20;   H\["API Inference"]
-
-
-
-&#x20;   A --> B --> C
-
-&#x20;   C --> D --> F
-
-&#x20;   C --> E --> F
-
-&#x20;   F --> G --> H
-
-
-
-&#x20;   classDef green fill:#173E35,color:#fff
-
-&#x20;   class A,H green
-
-```
-
-
+</details>
 
 Initial experiments use explicitly labeled synthetic
+data. Poor generalization to unseen foods remains
+an important research limitation.
 
-data. Their results demonstrate the research pipeline,
+These models must not be interpreted as validated
+food-safety or spoilage detection systems.
 
-not validated real-world food freshness prediction.
+---
 
+## 08 — Technology Stack
 
+```text
+PRESENTATION
+    React
+    JavaScript
+    Responsive CSS
 
-\## Data Sources
+APPLICATION
+    Python
+    FastAPI
+    Uvicorn
+    REST APIs
 
+ARTIFICIAL INTELLIGENCE
+    Groq API
+    Google Gemini API
+    Prompt Engineering
+    Retrieval-Augmented Generation
 
+MACHINE LEARNING
+    NumPy
+    Scikit-learn
+    XGBoost
+    Joblib
 
-| Resource | Purpose |
+DATA MANAGEMENT
+    SQLite
+    MongoDB Adapter
+    Structured JSON
+    Curated Knowledge Base
 
-|---|---|
+ENGINEERING
+    Git
+    GitHub
+    Pytest
+    GitHub Actions
+    Docker
+```
 
-| \[USDA FoodData Central](https://fdc.nal.usda.gov/) | Nutritional composition |
+---
 
-| \[USDA FoodKeeper](https://www.foodsafety.gov/keep-food-safe/foodkeeper-app) | Food storage guidance |
+## 09 — Repository Architecture
 
-| Indian Food Composition Tables | Indian food composition |
+```text
+verdant-food-intelligence/
+│
+├── .github/
+│   └── workflows/
+│
+├── backend/
+│   ├── main.py
+│   ├── config.py
+│   ├── store.py
+│   ├── ai_service.py
+│   └── .env.example
+│
+├── frontend/
+│   ├── index.html
+│   ├── app.js
+│   ├── styles.css
+│   └── vendor/
+│
+├── data/
+│   ├── foods.json
+│   ├── rules.json
+│   └── SOURCES.md
+│
+├── ml/
+│   ├── train.py
+│   └── property_experiment.py
+│
+├── rag/
+│   ├── service.py
+│   ├── knowledge.json
+│   └── eval.py
+│
+├── notebooks/
+├── docs/
+├── tests/
+│
+├── requirements.txt
+├── requirements-research.txt
+├── Dockerfile
+├── compose.yaml
+├── setup-windows.bat
+├── start-windows.bat
+├── .gitignore
+└── README.md
+```
 
-| Traditional Ayurvedic literature | Traditional knowledge |
+---
 
-| Synthetic experimental data | ML pipeline development |
+## 10 — Installation and Execution
 
+### Prerequisites
 
+| Requirement | Recommendation |
+|:---|:---|
+| Python | 3.11 or 3.12 |
+| Git | Installed |
+| Database | SQLite for local execution |
+| Internet | Required for cloud AI |
+| API Credentials | Groq and optionally Gemini |
 
-The initial catalog contains illustrative records.
-
-Expanded dataset ingestion, licensing verification,
-
-source attribution and expert validation are ongoing.
-
-
-
-\## Installation and Setup
-
-
-
-\### Prerequisites
-
-
-
-\- Python 3.11 or 3.12 recommended
-
-\- Git
-
-\- Internet connection for cloud inference
-
-\- Groq API key
-
-\- Google Gemini API key for fallback
-
-
-
-\### 1. Clone the Repository
-
-
+### Clone the Repository
 
 ```bash
-
 git clone https://github.com/Trisharcc20/verdant-food-intelligence.git
-
 cd verdant-food-intelligence
-
 ```
 
-
-
-\### 2. Create a Virtual Environment
-
-
+### Create Virtual Environment
 
 ```cmd
-
 python -m venv .venv
-
-.venv\\Scripts\\activate.bat
-
+.venv\Scripts\activate.bat
 set PYTHONUTF8=1
-
 ```
 
-
-
-\### 3. Install Dependencies
-
-
+### Install Dependencies
 
 ```cmd
-
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-
 ```
 
-
-
-\### 4. Configure Environment Variables
-
-
+### Configure Environment
 
 ```cmd
-
-copy backend\\.env.example backend\\.env
-
-notepad backend\\.env
-
+copy backend\.env.example backend\.env
+notepad backend\.env
 ```
 
-
-
-Configure your own API credentials:
-
-
+Configure your own credentials:
 
 ```dotenv
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=qwen/qwen3.8-27b
 
-GROQ\_API\_KEY=your\_groq\_api\_key
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=your_supported_gemini_model
 
-GROQ\_MODEL=qwen/qwen3.8-27b
+AI_PROVIDER=groq
+RAG_ENGINE=local
 
+MONGO_URI=
+MONGO_DB=verdant
 
-
-GEMINI\_API\_KEY=your\_gemini\_api\_key
-
-GEMINI\_MODEL=your\_supported\_gemini\_model
-
-
-
-AI\_PROVIDER=groq
-
-RAG\_ENGINE=local
-
-MONGO\_URI=
-
-MONGO\_DB=verdant
-
-COOKIE\_SECURE=false
-
+COOKIE_SECURE=false
 ```
 
+API credentials:
 
+- [Groq Developer Console](https://console.groq.com/keys)
+- [Google AI Studio](https://aistudio.google.com/apikey)
 
-API credentials are available from:
+> Never commit real API credentials.
+> Keep them exclusively in your private environment file.
 
-
-
-\- \[Groq Developer Console](https://console.groq.com/keys)
-
-\- \[Google AI Studio](https://aistudio.google.com/apikey)
-
-
-
-Never commit actual API credentials.
-
-
-
-\### 5. Prepare Experimental ML Models
-
-
+### Prepare Experimental Models
 
 ```cmd
-
 python -m ml.train
-
 ```
 
-
-
-\### 6. Run the Application
-
-
+### Launch Application
 
 ```cmd
-
 python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
-
 ```
 
+### Local Services
 
-
-\### Application Endpoints
-
-
-
-| Service | URL |
-
-|---|---|
-
-| Verdant Application | http://127.0.0.1:8000 |
-
+| Service | Endpoint |
+|:---|:---|
+| Application | http://127.0.0.1:8000 |
 | Swagger Documentation | http://127.0.0.1:8000/docs |
-
 | System Health | http://127.0.0.1:8000/api/health |
 
+---
 
+## 11 — API Reference
 
-\## Security and Privacy
+| Method | Endpoint | Description |
+|:---:|:---|:---|
+| GET | `/api/health` | Application health |
+| GET | `/api/foods` | Food catalog |
+| GET | `/api/questions` | Prakriti questionnaire |
+| GET | `/api/me` | Current user profile |
+| GET | `/api/metrics` | Experimental ML metrics |
+| POST | `/api/predict` | Shelf-life simulation |
+| POST | `/api/ask` | Knowledge-grounded assistant |
 
+For complete request schemas and authentication
+requirements, refer to the Swagger documentation.
 
+<details>
+<summary><b>Example assistant request</b></summary>
 
-\- Private API credentials excluded from Git
+```json
+{
+    "question": "What is the nutrition of apple?",
+    "use_gemini": true
+}
+```
 
-\- Public environment configuration template
+The existing `use_gemini` field is retained for
+compatibility with the current interface. It enables
+the hybrid cloud-generation pathway.
 
-\- Password hashing and session management
+</details>
 
-\- Account-specific inventory records
+---
 
-\- Local database and runtime exclusions
+## 12 — Data Sources
 
-\- Cloud AI consent controls
+| Resource | Application |
+|:---|:---|
+| [USDA FoodData Central](https://fdc.nal.usda.gov/) | Nutritional composition |
+| [FoodKeeper](https://www.foodsafety.gov/keep-food-safe/foodkeeper-app) | Storage guidance |
+| Indian Food Composition Tables | Indian food research |
+| Traditional Ayurvedic literature | Traditional food properties |
+| Synthetic experimental datasets | ML methodology development |
 
-\- API usage and quota management
+The initial food catalog contains illustrative records.
 
+Expanded data ingestion, source-level verification,
+licensing review and expert validation are ongoing.
 
+---
 
-Cloud inference may transmit questions and retrieved
+## 13 — Testing and Continuous Integration
 
-evidence to the configured AI provider. Users should
+```mermaid
+flowchart LR
+    A["Local Changes"]
+    B["Git Commit"]
+    C["GitHub Push"]
+    D["GitHub Actions"]
+    E["Install Dependencies"]
+    F["Automated Tests"]
+    G{"Tests Passed?"}
+    H["Successful Build"]
+    I["Review and Fix"]
 
-not submit sensitive personal or medical information.
+    A --> B --> C --> D --> E --> F --> G
+    G -- Yes --> H
+    G -- No --> I
+    I --> A
 
+    classDef primary fill:#173E35,color:#fff
+    classDef process fill:#DFE9D8,color:#173E35
+    classDef pass fill:#D1EBD6,color:#245846
+    classDef fail fill:#F5DADA,color:#8A3030
 
+    class A,D primary
+    class B,C,E,F,G process
+    class H pass
+    class I fail
+```
 
-\## Development Roadmap
+### Run Automated Tests
 
+```cmd
+python -m pip install pytest
+python -m pytest -q tests
+```
 
+External API credentials should not be required
+for offline automated tests.
 
-\- \[x] Full-stack web application
+---
 
-\- \[x] Food intelligence catalog
+## 14 — Security and Privacy
 
-\- \[x] User authentication
+```text
+Application Credentials
+        |
+        v
+Private backend/.env
+        |
+        v
+Backend Configuration
+        |
+        v
+Authorized Cloud API Requests
+```
 
-\- \[x] Food inventory management
+Security considerations:
 
-\- \[x] Prakriti and Dosha questionnaire
+- Environment files excluded from version control.
+- Password hashing and session management.
+- Account-specific inventory access.
+- Local database and runtime exclusions.
+- Cloud inference consent.
+- Provider rate-limit handling.
+- Local evidence fallback.
 
-\- \[x] Traditional food compatibility
+Cloud AI providers may receive questions and
+retrieved evidence when cloud inference is enabled.
 
-\- \[x] Experimental shelf-life models
+Sensitive personal or medical information should
+not be submitted.
 
-\- \[x] Local knowledge retrieval
+---
 
-\- \[x] Groq text generation service
+## 15 — Development Roadmap
 
-\- \[x] Gemini fallback implementation
+- [x] Full-stack application architecture
+- [x] Authentication and user management
+- [x] Structured food catalog
+- [x] Nutrition information retrieval
+- [x] Prakriti and Dosha assessment
+- [x] Traditional food compatibility
+- [x] Inventory and expiry tracking
+- [x] Experimental ML pipeline
+- [x] Local knowledge retrieval
+- [x] Groq generation service
+- [x] Gemini fallback implementation
+- [ ] End-to-end hybrid AI validation
+- [ ] Expanded verified food datasets
+- [ ] English and Bengali semantic retrieval
+- [ ] API-powered food image recognition
+- [ ] Persistent conversational memory
+- [ ] Advanced personalization
+- [ ] Electrochemical sensor integration
+- [ ] Independent expert evaluation
+- [ ] Production cloud deployment
 
-\- \[ ] End-to-end hybrid AI verification
+---
 
-\- \[ ] Expanded verified food datasets
+## 16 — Research Limitations
 
-\- \[ ] Semantic vector search
+Verdant is currently an academic research prototype.
 
-\- \[ ] API-powered food image recognition
+The project acknowledges the following limitations:
 
-\- \[ ] Persistent conversation history
+- Initial catalog records are illustrative.
+- Shelf-life experiments use synthetic data.
+- Ayurvedic rules require expert validation.
+- AI-generated explanations may contain errors.
+- Citation checks cannot guarantee factual accuracy.
+- Cloud inference depends on provider availability.
+- Real-world food safety cannot be established
+  through the current application.
 
-\- \[ ] Advanced personalized recommendations
+The platform does not provide medical diagnosis,
+treatment recommendations or food safety guarantees.
 
-\- \[ ] Electrochemical sensor integration
+---
 
-\- \[ ] Independent expert validation
+## 17 — Project Contributors
 
-\- \[ ] Production deployment
+### Group 26
 
-
-
-\## Future Scope
-
-
-
-Verdant is designed for further research into
-
-multimodal food intelligence, API-powered visual
-
-recognition, environmental data fusion, multilingual
-
-semantic retrieval and scalable dietary guidance.
-
-
-
-\## Project Contributors
-
-
-
-\### Group 26
-
-
-
-| Name |
-
-|---|
-
+| Contributor |
+|:---|
 | Akash Bhattacharjee |
-
 | Trisha Chakrabarti |
-
 | Sandipan Das |
-
 | Tirthankar Tirtha Debnath |
 
+### Faculty Supervisor
 
-
-\### Faculty Guide
-
-
-
-\*\*Dr. Dipan Bandyopadhyay\*\*
-
-
+**Dr. Dipan Bandyopadhyay**
 
 Assistant Professor  
-
 Department of Information Technology  
-
 RCC Institute of Information Technology
 
+---
 
-
-\## Contribution Guidelines
-
-
-
-Team members should use independent feature branches,
-
-meaningful commits and reproducible testing.
-
-
+## 18 — Contribution Workflow
 
 ```bash
-
 git checkout -b feature/module-name
 
 git add .
@@ -901,68 +807,43 @@ git add .
 git commit -m "feat: implement module improvement"
 
 git push -u origin feature/module-name
-
 ```
 
+Contributions should include meaningful commit
+messages, appropriate documentation and reproducible
+testing.
 
+### Commit Convention
 
-\## Research Disclaimer
+```text
+feat:      New functionality
+fix:       Bug correction
+docs:      Documentation improvement
+refactor:  Internal code restructuring
+test:      Automated testing
+chore:     Development maintenance
+```
 
+---
 
+## 19 — License and Academic Use
 
-Verdant is an academic research prototype.
+A distribution license has not yet been selected.
 
+Third-party datasets, libraries and software remain
+subject to their respective licenses.
 
-
-Traditional Ayurvedic knowledge is not equivalent
-
-to clinically established medical evidence.
-
-
-
-Experimental predictions and AI-generated responses
-
-must not be used to determine food safety, diagnose
-
-medical conditions or replace professional advice.
-
-
-
-\## License
-
-
-
-A project distribution license has not yet been selected.
-
-Third-party software and datasets remain subject to
-
-their respective licenses.
-
-
-
-\---
-
-
+---
 
 <div align="center">
 
+# V E R D A N T
 
+**Food Intelligence · Knowledge Engineering · Applied AI**
 
-\### VERDANT
+Research-driven development by Group 26
 
-
-
-\*\*Food Intelligence | Applied AI | Research Engineering\*\*
-
-
-
-Developed by Group 26  
-
+Department of Information Technology  
 RCC Institute of Information Technology
 
-
-
 </div>
-
-
-
